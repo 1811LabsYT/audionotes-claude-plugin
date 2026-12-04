@@ -27,7 +27,19 @@ You need a paid Audionotes account. Sign up at
 
 ## Connect
 
-1. Install the plugin in Claude.
+1. Install the plugin. In Claude Code, run:
+
+   ```sh
+   /plugin install audionotes --marketplace 1811LabsYT/audionotes-claude-plugin
+   ```
+
+   On Claude Code older than 2.1.275, add the marketplace first:
+
+   ```sh
+   /plugin marketplace add 1811LabsYT/audionotes-claude-plugin
+   /plugin install audionotes@audionotes
+   ```
+
 2. When Claude asks you to connect Audionotes, sign in to Audionotes in your
    browser.
 3. Review the consent page and approve read access (`notes:read`).
