@@ -119,8 +119,9 @@ Start a new session. The first time the server starts, your browser opens the
 Audionotes sign-in page. Sign in and approve read access. If the tools don't
 appear after you sign in, run `/reload-mcp`.
 
-The plugin package is in [`plugins/audionotes/`](plugins/audionotes): a
-`plugin.json`, an `mcp.json` and the `retrieve-notes` skill. Before you
+The plugin package lives in its own repository,
+[audionotes-hermes-plugin](https://github.com/1811LabsYT/audionotes-hermes-plugin):
+a `plugin.json`, an `mcp.json` and the `retrieve-notes` skill. Before you
 install, note that:
 
 - Every tool call goes to the hosted Audionotes server at
