@@ -11,6 +11,5 @@
   "privacyPolicyUrl": "https://www.audionotes.app/privacypolicy",
   "license": "MIT",
   "keywords": ["notes", "transcripts", "meetings", "retrieval"],
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "skills": "./skills/"
 }
