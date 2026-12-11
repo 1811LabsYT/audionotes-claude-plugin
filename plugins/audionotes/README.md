@@ -1,10 +1,14 @@
 # Audionotes for Claude
 
 Find and read your Audionotes recordings, transcripts and summaries from
-Claude.
-Ask questions such as "What did we decide about pricing in last week's call?"
-and Claude searches your notes, reads the relevant parts and cites the notes it
-used.
+Claude. Claude searches your notes, reads the relevant parts and cites the
+notes it used.
+
+## Example prompts
+
+- "What did we decide about pricing in last week's call?"
+- "Summarize my notes from the marketing folder this month."
+- "Find where I talked about the product launch and quote what I said."
 
 ## What it can do
 
