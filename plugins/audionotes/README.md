@@ -8,8 +8,8 @@ used.
 
 ## What it can do
 
-The plugin connects Claude to the Audionotes server at
-`https://api.audionotes.app/mcp`. It has four read-only tools:
+The plugin connects Claude to the hosted Audionotes server. It has four
+read-only tools:
 
 | Tool | What it does |
 | --- | --- |
@@ -27,10 +27,8 @@ You need a paid Audionotes account. Sign up at
 
 ## Connect
 
-1. Install the plugin in Claude.
-2. When Claude asks you to connect Audionotes, sign in to Audionotes in your
-   browser.
-3. Review the consent page and approve read access (`notes:read`).
+When Claude asks you to connect Audionotes, sign in to Audionotes in your
+browser and approve read-only access to your notes.
 
 Access covers every note you own, including notes you add later.
 
@@ -47,14 +45,14 @@ Access covers every note you own, including notes you add later.
 
 ## Disconnect
 
-Go to Audionotes **Settings → Integrations** and disconnect Claude. Claude then
+In the Audionotes app, open **Integrations** and disconnect Claude. Claude then
 cannot read your notes. Disconnecting does not remove content Claude has
 already received.
 
 ## Privacy and support
 
-- Privacy policy: <https://www.audionotes.app/privacypolicy>
-- Support: <https://www.audionotes.app/support> or <hello@audionotes.app>
+- [Privacy policy](https://www.audionotes.app/privacypolicy)
+- [Support](https://www.audionotes.app/support) or email hello@audionotes.app
 
 ## License
 

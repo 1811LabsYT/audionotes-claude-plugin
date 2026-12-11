@@ -10,6 +10,5 @@
   "repository": "https://github.com/1811LabsYT/audionotes-claude-plugin",
   "privacyPolicyUrl": "https://www.audionotes.app/privacypolicy",
   "license": "MIT",
-  "keywords": ["notes", "transcripts", "meetings", "retrieval"],
-  "skills": "./skills/"
+  "keywords": ["notes", "transcripts", "meetings", "retrieval"]
 }
