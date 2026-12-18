@@ -1,46 +1,66 @@
-# Audionotes plugin and remote MCP server
+<p align="center">
+  <a href="https://www.audionotes.app">
+    <img src="plugins/audionotes/assets/logo.svg" alt="Audionotes logo" width="88" height="88">
+  </a>
+</p>
 
-This repository hosts the public plugin manifest and the remote MCP setup guide
-for [Audionotes](https://www.audionotes.app). It lets Claude, ChatGPT, Cursor,
-Windsurf, VS Code, Codex and other MCP clients search and read your voice
-notes, meeting transcripts and summaries. Access is read-only.
+<h1 align="center">Audionotes for Claude, ChatGPT and MCP</h1>
 
-- [Claude Plugin Directory](https://claude.ai/customize/plugins/id/ff8c3df8-dc34-474d-8c52-a20bca82646c%40anthropic-plugin-directory)
-- [ChatGPT Plugin Directory](https://chatgpt.com/plugins/plugin_asdk_app_6ae5c3e0681c81918bd749194322dceb)
-- [Audionotes MCP docs](https://www.audionotes.app/mcp)
-- [Audionotes for Claude](https://www.audionotes.app/claude)
-- [Audionotes for ChatGPT](https://www.audionotes.app/chatgpt)
-- [All integrations](https://www.audionotes.app/integrations)
+<p align="center">
+  Search and read your voice notes, meeting transcripts and summaries from the AI tools you already use.<br>
+  This repository hosts the public plugin manifest and the remote MCP setup guide.
+</p>
+
+<p align="center">
+  <a href="https://claude.ai/customize/plugins/id/ff8c3df8-dc34-474d-8c52-a20bca82646c%40anthropic-plugin-directory"><img alt="Claude Plugin Directory" src="https://img.shields.io/badge/Claude-Plugin_Directory-D97757?style=for-the-badge&logo=claude&logoColor=white"></a>
+  <a href="https://chatgpt.com/plugins/plugin_asdk_app_6ae5c3e0681c81918bd749194322dceb"><img alt="ChatGPT Plugin Directory" src="https://img.shields.io/badge/ChatGPT-Plugin_Directory-10A37F?style=for-the-badge"></a>
+  <a href="https://www.audionotes.app/mcp"><img alt="Remote MCP server" src="https://img.shields.io/badge/MCP-Remote_server-FF4D00?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <img alt="Read-only" src="https://img.shields.io/badge/access-read_only-2ea44f">
+  <img alt="OAuth 2.1" src="https://img.shields.io/badge/auth-OAuth_2.1-blue">
+  <img alt="Audionotes Pro" src="https://img.shields.io/badge/plan-Audionotes_Pro-FF4D00">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-lightgrey"></a>
+</p>
+
+<p align="center">
+  <a href="https://www.audionotes.app/mcp">MCP docs</a> ·
+  <a href="https://www.audionotes.app/claude">Audionotes for Claude</a> ·
+  <a href="https://www.audionotes.app/chatgpt">Audionotes for ChatGPT</a> ·
+  <a href="https://www.audionotes.app/integrations">All integrations</a>
+</p>
+
+---
+
+## Contents
+
+- [Requirements](#requirements)
+- [Quick setup](#quick-setup)
+- [Capabilities and privacy](#capabilities-and-privacy)
+- [Tool reference](#tool-reference)
+- [Example prompts](#example-prompts)
+- [Support](#support)
 
 ## Requirements
 
-- An active Audionotes Pro subscription.
-- A Claude or ChatGPT account. Free accounts work wherever those platforms
-  allow plugins and connectors.
+> [!IMPORTANT]
+> Connecting requires an active **Audionotes Pro** subscription.
 
-## Capabilities and privacy
+Free Claude and free ChatGPT accounts work, wherever those platforms allow
+plugins and connectors.
 
-- Read-only access over OAuth 2.1 at `https://api.audionotes.app/mcp`. There
-  are no static API keys to create or store.
-- Notes are read on demand for each query. Your library is never synced in
-  bulk.
-- The server has no create, edit, delete, record or share actions.
-- You can revoke access at any time in Audionotes **Settings > Integrations**.
-  Revoking does not remove content an app has already received.
-
-See [Support and troubleshooting](https://www.audionotes.app/support#connected-ai-apps)
-and the [Privacy Policy](https://www.audionotes.app/privacypolicy#connected-ai-apps)
-for details.
-
-## Setup
+## Quick setup
 
 The first time a client connects, it opens your browser so you can sign in to
 Audionotes and approve read access.
 
-### Claude (web and desktop)
-
-Install Audionotes in one click from the
-[Claude Plugin Directory](https://claude.ai/customize/plugins/id/ff8c3df8-dc34-474d-8c52-a20bca82646c%40anthropic-plugin-directory).
+| Client | How to install |
+| --- | --- |
+| **Claude** (web and desktop) | One click from the [Claude Plugin Directory](https://claude.ai/customize/plugins/id/ff8c3df8-dc34-474d-8c52-a20bca82646c%40anthropic-plugin-directory) |
+| **ChatGPT** | One click from the [ChatGPT Plugin Directory](https://chatgpt.com/plugins/plugin_asdk_app_6ae5c3e0681c81918bd749194322dceb) |
+| **Claude Code** | The `/plugin install` command below |
+| **Cursor, Windsurf, VS Code, Codex** | Add the remote server URL below |
 
 ### Claude Code
 
@@ -48,22 +68,22 @@ Install Audionotes in one click from the
 /plugin install audionotes --marketplace 1811LabsYT/audionotes-claude-plugin
 ```
 
-On Claude Code older than 2.1.275, add the marketplace first:
+The plugin adds the server and the `retrieve-notes` skill, which tells Claude
+how to search, read and cite your notes.
+
+<details>
+<summary>Using Claude Code older than 2.1.275?</summary>
+
+Add the marketplace first, then install:
 
 ```sh
 /plugin marketplace add 1811LabsYT/audionotes-claude-plugin
 /plugin install audionotes@audionotes
 ```
 
-The plugin adds the server and the `retrieve-notes` skill, which tells Claude
-how to search, read and cite your notes.
+</details>
 
-### ChatGPT
-
-Install Audionotes in one click from the
-[ChatGPT Plugin Directory](https://chatgpt.com/plugins/plugin_asdk_app_6ae5c3e0681c81918bd749194322dceb).
-
-### Remote MCP clients (Cursor, Windsurf, VS Code, Codex)
+### Remote MCP clients
 
 Point any client that supports remote HTTP MCP servers at:
 
@@ -71,8 +91,11 @@ Point any client that supports remote HTTP MCP servers at:
 https://api.audionotes.app/mcp
 ```
 
-Authentication is OAuth 2.1 in your browser. You do not need to run a local
-Node.js or Python server. For example, in Cursor's `~/.cursor/mcp.json`:
+Sign-in is OAuth 2.1 in your browser. There is no local Node.js or Python
+server to run and no API key to paste.
+
+<details>
+<summary>Cursor: <code>~/.cursor/mcp.json</code></summary>
 
 ```json
 {
@@ -84,7 +107,10 @@ Node.js or Python server. For example, in Cursor's `~/.cursor/mcp.json`:
 }
 ```
 
-In VS Code's `.vscode/mcp.json`:
+</details>
+
+<details>
+<summary>VS Code: <code>.vscode/mcp.json</code></summary>
 
 ```json
 {
@@ -97,11 +123,15 @@ In VS Code's `.vscode/mcp.json`:
 }
 ```
 
-The [Audionotes MCP docs](https://www.audionotes.app/mcp) have snippets for
-every supported client. Clients other than Claude and ChatGPT appear on the
-consent page under the name they registered with, marked as unverified.
+</details>
 
-### Hermes Agent
+Snippets for Windsurf, Codex and other clients are in the
+[Audionotes MCP docs](https://www.audionotes.app/mcp). Clients other than
+Claude and ChatGPT appear on the consent page under the name they registered
+with, marked as unverified.
+
+<details>
+<summary>Hermes Agent</summary>
 
 Install the plugin from the Hermes plugin catalog. You need Hermes Agent
 0.21.6 or newer, and Node.js 20.18.1 or newer with `npx` on your `PATH`:
@@ -122,7 +152,10 @@ To connect without the plugin or Node.js (tools only, no skill):
 hermes mcp add audionotes --url https://api.audionotes.app/mcp --auth oauth
 ```
 
-### Agent skill only
+</details>
+
+<details>
+<summary>Agent skill only</summary>
 
 To add only the `retrieve-notes` skill to a coding agent that supports
 [skills](https://skills.sh):
@@ -132,6 +165,27 @@ npx skills add 1811LabsYT/audionotes-claude-plugin
 ```
 
 The skill needs the Audionotes server connected as described above.
+
+</details>
+
+## Capabilities and privacy
+
+- **Read-only.** The server has no create, edit, delete, record or share
+  actions.
+- **OAuth 2.1, no static keys.** You sign in through your browser at
+  `https://api.audionotes.app/mcp`.
+- **On demand.** Notes are read for each query. Your library is never synced
+  in bulk.
+- **Revocable.** Remove access at any time in Audionotes
+  **Settings > Integrations**.
+
+> [!NOTE]
+> Note content that matches your request is sent to the AI app you connect,
+> and from there to its model provider. Revoking access does not remove
+> content an app has already received.
+
+Read more in [Support and troubleshooting](https://www.audionotes.app/support#connected-ai-apps)
+and the [Privacy Policy](https://www.audionotes.app/privacypolicy#connected-ai-apps).
 
 ## Tool reference
 
@@ -144,41 +198,38 @@ The skill needs the Audionotes server connected as described above.
 
 All four tools are annotated read-only and require the `notes:read` scope.
 
-| Server detail | Value |
+<details>
+<summary>Server details</summary>
+
+| Detail | Value |
 | --- | --- |
 | URL | `https://api.audionotes.app/mcp` |
 | Transport | Streamable HTTP |
 | Authentication | OAuth 2.1 with PKCE and dynamic client registration |
 | Scope | `notes:read` |
+| Concurrency | Two calls in flight per account. An extra parallel call returns `RATE_LIMITED` with `retryAfterSeconds`. |
 
-Call the tools one at a time. Each account may have two calls in flight, and
-an extra parallel call returns `RATE_LIMITED` with `retryAfterSeconds`.
+Search results can be incomplete. Listing and reading notes do not depend on
+search. Summaries are generated by Audionotes and labeled separately from
+source transcripts.
+
+</details>
 
 ## Example prompts
 
-- "What did we decide about pricing in last week's call?"
-- "Summarize my notes from the Berlin trip folder."
-- "Find the lecture where we covered photosynthesis and quote the definition."
-- "List the meetings I recorded this month."
-
-## Your data
-
-- Search queries are processed by Audionotes' search service.
-- Note content that matches your request is sent to the AI app you connect,
-  and from there to its model provider. Your notes may contain private
-  information, so connect only if that is acceptable to you.
-- Search results can be incomplete. Listing and reading notes do not depend on
-  search.
-- Summaries are generated by Audionotes and are labeled separately from source
-  transcripts.
-
-The [plugin README](plugins/audionotes/README.md) has more detail about the
-Claude plugin.
+```text
+What did we decide about pricing in last week's call?
+Summarize my notes from the Berlin trip folder.
+Find the lecture where we covered photosynthesis and quote the definition.
+List the meetings I recorded this month.
+```
 
 ## Support
 
-- Support and troubleshooting: <https://www.audionotes.app/support#connected-ai-apps>
-- Email: <hello@audionotes.app>
+- [Support and troubleshooting](https://www.audionotes.app/support#connected-ai-apps)
+- Email [hello@audionotes.app](mailto:hello@audionotes.app)
+- The [plugin README](plugins/audionotes/README.md) covers the Claude plugin
+  in more detail.
 
 ## License
 
