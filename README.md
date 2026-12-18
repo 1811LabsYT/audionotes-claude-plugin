@@ -1,59 +1,46 @@
-# Audionotes MCP server and plugin
+# Audionotes plugin and remote MCP server
 
-Search and read your [Audionotes](https://www.audionotes.app) voice notes,
-meeting transcripts and AI summaries from Claude, Cursor, VS Code, Hermes
-Agent or any other MCP client. Ask "What did we decide about pricing in
-last week's call?" and your assistant searches your notes, reads the relevant
-parts and cites the notes it used.
+This repository hosts the public plugin manifest and the remote MCP setup guide
+for [Audionotes](https://www.audionotes.app). It lets Claude, ChatGPT, Cursor,
+Windsurf, VS Code, Codex and other MCP clients search and read your voice
+notes, meeting transcripts and summaries. Access is read-only.
 
-Access is read-only. The server cannot create, edit, delete or share notes.
+- [Claude Plugin Directory](https://claude.ai/customize/plugins/id/ff8c3df8-dc34-474d-8c52-a20bca82646c%40anthropic-plugin-directory)
+- [ChatGPT Plugin Directory](https://chatgpt.com/plugins/plugin_asdk_app_6ae5c3e0681c81918bd749194322dceb)
+- [Audionotes MCP docs](https://www.audionotes.app/mcp)
+- [Audionotes for Claude](https://www.audionotes.app/claude)
+- [Audionotes for ChatGPT](https://www.audionotes.app/chatgpt)
+- [All integrations](https://www.audionotes.app/integrations)
 
-## What is Audionotes?
+## Requirements
 
-[Audionotes](https://www.audionotes.app) is a voice-first note-taking app.
-Record a thought, a lecture or a meeting, or upload audio, video, images,
-documents and YouTube links, and Audionotes turns them into transcripts,
-summaries and other formats.
+- An active Audionotes Pro subscription.
+- A Claude or ChatGPT account. Free accounts work wherever those platforms
+  allow plugins and connectors.
 
-- [Meeting notes and minutes](https://www.audionotes.app/meetings)
-- [Audio to text](https://www.audionotes.app/audio-to-text)
-- [Voice notes](https://www.audionotes.app/voice-notes)
-- [Lecture notes](https://www.audionotes.app/lecturenotes)
-- [Integrations](https://www.audionotes.app/integrations)
-- [Pricing](https://www.audionotes.app/pricing)
+## Capabilities and privacy
 
-Get the app on [iOS](https://apps.apple.com/us/app/audionotes-audio-notes-ai/id6736822144)
-or [Android](https://play.google.com/store/apps/details?id=com.labs.audionotes),
-or use it on the [web](https://home.audionotes.app/login).
+- Read-only access over OAuth 2.1 at `https://api.audionotes.app/mcp`. There
+  are no static API keys to create or store.
+- Notes are read on demand for each query. Your library is never synced in
+  bulk.
+- The server has no create, edit, delete, record or share actions.
+- You can revoke access at any time in Audionotes **Settings > Integrations**.
+  Revoking does not remove content an app has already received.
 
-## Server details
+See [Support and troubleshooting](https://www.audionotes.app/support#connected-ai-apps)
+and the [Privacy Policy](https://www.audionotes.app/privacypolicy#connected-ai-apps)
+for details.
 
-| | |
-| --- | --- |
-| URL | `https://api.audionotes.app/mcp` |
-| Transport | Streamable HTTP |
-| Authentication | OAuth 2.1 with PKCE and dynamic client registration |
-| Scope | `notes:read` |
-| Account | Paid Audionotes plan |
+## Setup
 
-### Tools
+The first time a client connects, it opens your browser so you can sign in to
+Audionotes and approve read access.
 
-| Tool | What it does |
-| --- | --- |
-| `search_notes` | Searches your notes for relevant passages, with optional date, folder and note-type filters. Returns up to 20 results. |
-| `list_notes` | Lists your notes by date, folder or type, 50 per page. Works for notes search has not indexed yet. |
-| `list_folders` | Lists your folders and their IDs. |
-| `get_note` | Reads a note's title, summary or transcript in bounded pages. |
+### Claude (web and desktop)
 
-Call the tools one at a time. Each account may have two calls in flight, and
-an extra parallel call returns `RATE_LIMITED` with `retryAfterSeconds`.
-
-## Install
-
-The first time a client uses the server, it opens your browser so you can sign
-in to Audionotes and approve read access. Clients other than Claude are shown
-on the consent page under the name they registered with, marked as
-unverified.
+Install Audionotes in one click from the
+[Claude Plugin Directory](https://claude.ai/customize/plugins/id/ff8c3df8-dc34-474d-8c52-a20bca82646c%40anthropic-plugin-directory).
 
 ### Claude Code
 
@@ -71,14 +58,21 @@ On Claude Code older than 2.1.275, add the marketplace first:
 The plugin adds the server and the `retrieve-notes` skill, which tells Claude
 how to search, read and cite your notes.
 
-### Claude on the web, Desktop and mobile
+### ChatGPT
 
-In Claude, open **Settings → Connectors**, choose **Add custom connector** and
-enter `https://api.audionotes.app/mcp`.
+Install Audionotes in one click from the
+[ChatGPT Plugin Directory](https://chatgpt.com/plugins/plugin_asdk_app_6ae5c3e0681c81918bd749194322dceb).
 
-### Cursor
+### Remote MCP clients (Cursor, Windsurf, VS Code, Codex)
 
-Add the server to `~/.cursor/mcp.json`:
+Point any client that supports remote HTTP MCP servers at:
+
+```text
+https://api.audionotes.app/mcp
+```
+
+Authentication is OAuth 2.1 in your browser. You do not need to run a local
+Node.js or Python server. For example, in Cursor's `~/.cursor/mcp.json`:
 
 ```json
 {
@@ -90,9 +84,7 @@ Add the server to `~/.cursor/mcp.json`:
 }
 ```
 
-### VS Code
-
-Add the server to `.vscode/mcp.json` in your workspace:
+In VS Code's `.vscode/mcp.json`:
 
 ```json
 {
@@ -105,36 +97,26 @@ Add the server to `.vscode/mcp.json` in your workspace:
 }
 ```
 
+The [Audionotes MCP docs](https://www.audionotes.app/mcp) have snippets for
+every supported client. Clients other than Claude and ChatGPT appear on the
+consent page under the name they registered with, marked as unverified.
+
 ### Hermes Agent
 
-You need Hermes Agent 0.21.6 or newer, and Node.js 20.18.1 or newer with `npx`
-on your `PATH`. Install the plugin from the Hermes plugin catalog:
+Install the plugin from the Hermes plugin catalog. You need Hermes Agent
+0.21.6 or newer, and Node.js 20.18.1 or newer with `npx` on your `PATH`:
 
 ```sh
 hermes plugins install audionotes
 hermes plugins enable audionotes
 ```
 
-Start a new session. The first time the server starts, your browser opens the
-Audionotes sign-in page. Sign in and approve read access. If the tools don't
-appear after you sign in, run `/reload-mcp`.
+Sign-in runs the pinned `mcp-remote@0.1.49` through `npx` and stores OAuth
+tokens under `~/.mcp-auth`. If the tools don't appear after you sign in, run
+`/reload-mcp`. The package lives in
+[audionotes-hermes-plugin](https://github.com/1811LabsYT/audionotes-hermes-plugin).
 
-The plugin package lives in its own repository,
-[audionotes-hermes-plugin](https://github.com/1811LabsYT/audionotes-hermes-plugin):
-a `plugin.json`, an `mcp.json` and the `retrieve-notes` skill. Before you
-install, note that:
-
-- Every tool call goes to the hosted Audionotes server at
-  `api.audionotes.app`. Note titles, summaries and transcripts that match your
-  request enter the session and are sent to your model provider.
-- Sign-in runs the pinned `mcp-remote@0.1.49` through `npx`. On first use it
-  opens your browser and a local callback port, and it stores OAuth tokens
-  under `~/.mcp-auth`.
-- The package marks the server untrusted. All four tools are read-only, so
-  Hermes runs them without asking. They cannot change your notes.
-
-To connect without the plugin or Node.js, add the server directly. This adds
-the tools but not the skill:
+To connect without the plugin or Node.js (tools only, no skill):
 
 ```sh
 hermes mcp add audionotes --url https://api.audionotes.app/mcp --auth oauth
@@ -150,6 +132,27 @@ npx skills add 1811LabsYT/audionotes-claude-plugin
 ```
 
 The skill needs the Audionotes server connected as described above.
+
+## Tool reference
+
+| Tool | What it does |
+| --- | --- |
+| `search_notes` | Searches your notes for relevant passages, with optional date, folder and note-type filters. Returns up to 20 results. |
+| `list_notes` | Lists your notes by date, folder or type, 50 per page. Works for notes search has not indexed yet. |
+| `list_folders` | Lists your folders and their IDs. |
+| `get_note` | Reads a note's title, summary or transcript in bounded pages. |
+
+All four tools are annotated read-only and require the `notes:read` scope.
+
+| Server detail | Value |
+| --- | --- |
+| URL | `https://api.audionotes.app/mcp` |
+| Transport | Streamable HTTP |
+| Authentication | OAuth 2.1 with PKCE and dynamic client registration |
+| Scope | `notes:read` |
+
+Call the tools one at a time. Each account may have two calls in flight, and
+an extra parallel call returns `RATE_LIMITED` with `retryAfterSeconds`.
 
 ## Example prompts
 
@@ -169,16 +172,13 @@ The skill needs the Audionotes server connected as described above.
 - Summaries are generated by Audionotes and are labeled separately from source
   transcripts.
 
-To disconnect, go to Audionotes **Settings → Integrations**. Disconnecting
-does not remove content an app has already received.
-
 The [plugin README](plugins/audionotes/README.md) has more detail about the
 Claude plugin.
 
 ## Support
 
-- Privacy policy: <https://www.audionotes.app/privacypolicy>
-- Support: <https://www.audionotes.app/support> or <hello@audionotes.app>
+- Support and troubleshooting: <https://www.audionotes.app/support#connected-ai-apps>
+- Email: <hello@audionotes.app>
 
 ## License
 
